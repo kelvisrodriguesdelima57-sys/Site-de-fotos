@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+    <title>SnapClone - Efeitos de Foto</title>
+      <style>
+          body {
+                text-align: center;
+                      font-family: Arial, sans-serif;
+                            background: #111;
+                                  color: #fff;
+                                      }
+
+                                          video, canvas {
+                                                border: 3px solid #fff;
+                                                      border-radius: 10px;
+                                                            margin: 10px;
+                                                                  max-width: 90%;
+                                                                      }
+
+                                                                          .filters {
+                                                                                margin-top: 10px;
+                                                                                    }
+
+                                                                                        select, button {
+                                                                                              padding: 10px;
+                                                                                                    font-size: 16px;
+                                                                                                          margin: 5px;
+                                                                                                                border-radius: 5px;
+                                                                                                                    }
+                                                                                                                      </style>
+                                                                                                                      </head>
+                                                                                                                      <body>
+
+                                                                                                                        <h1>📸 SnapClone com Efeitos!</h1>
+                                                                                                                          
+                                                                                                                            <video id="video" autoplay></video>
+                                                                                                                              <canvas id="canvas" style="display:none;"></canvas>
+
+                                                                                                                                <div class="filters">
+                                                                                                                                    <label for="filter">Escolha um filtro:</label>
+                                                                                                                                        <select id="filter">
+                                                                                                                                              <option value="none">Nenhum</option>
+                                                                                                                                                    <option value="grayscale(100%)">Preto e Branco</option>
+                                                                                                                                                          <option value="sepia(100%)">Sépia</option>
+                                                                                                                                                                <option value="invert(100%)">Inverter Cores</option>
+                                                                                                                                                                      <option value="blur(3px)">Desfocado</option>
+                                                                                                                                                                            <option value="contrast(200%)">Alto Contraste</option>
+                                                                                                                                                                                </select>
+                                                                                                                                                                                  </div>
+
+                                                                                                                                                                                    <button onclick="takePhoto()">📷 Tirar Foto</button>
+                                                                                                                                                                                      <button onclick="downloadPhoto()">⬇️ Baixar Foto</button>
+
+                                                                                                                                                                                        <script>
+                                                                                                                                                                                            const video = document.getElementById('video');
+                                                                                                                                                                                                const canvas = document.getElementById('canvas');
+                                                                                                                                                                                                    const filterSelect = document.getElementById('filter');
+
+                                                                                                                                                                                                        // Acessar a webcam
+                                                                                                                                                                                                            navigator.mediaDevices.getUserMedia({ video: true })
+                                                                                                                                                                                                                  .then(stream => {
+                                                                                                                                                                                                                          video.srcObject = stream;
+                                                                                                                                                                                                                                })
+                                                                                                                                                                                                                                      .catch(err => {
+                                                                                                                                                                                                                                              alert("Erro ao acessar a webcam: " + err);
+                                                                                                                                                                                                                                                    });
+
+                                                                                                                                                                                                                                                        // Atualizar filtro ao mudar
+                                                                                                                                                                                                                                                            filterSelect.addEventListener('change', () => {
+                                                                                                                                                                                                                                                                  video.style.filter = filterSelect.value;
+                                                                                                                                                                                                                                                                      });
+
+                                                                                                                                                                                                                                                                          // Tirar foto
+                                                                                                                                                                                                                                                                              function takePhoto() {
+                                                                                                                                                                                                                                                                                    const ctx = canvas.getContext('2d');
+                                                                                                                                                                                                                                                                                          canvas.width = video.videoWidth;
+                                                                                                                                                                                                                                                                                                canvas.height = video.videoHeight;
+
+                                                                                                                                                                                                                                                                                                      ctx.filter = filterSelect.value;
+                                                                                                                                                                                                                                                                                                            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                                                                                                                                                                                                                                                                                                                  canvas.style.display = 'block';
+                                                                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                                                                          // Baixar a imagem
+                                                                                                                                                                                                                                                                                                                              function downloadPhoto() {
+                                                                                                                                                                                                                                                                                                                                    const image = canvas.toDataURL('image/png');
+                                                                                                                                                                                                                                                                                                                                          const link = document.createElement('a');
+                                                                                                                                                                                                                                                                                                                                                link.href = image;
+                                                                                                                                                                                                                                                                                                                                                      link.download = 'foto-com-efeito.png';
+                                                                                                                                                                                                                                                                                                                                                            link.click();
+                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                  </script>
+
+                                                                                                                                                                                                                                                                                                                                                                  </body>
+                                                                                                                                                                                                                                                                                                                                                                  </html>
